@@ -379,6 +379,39 @@ body::before {
   letter-spacing: .09em;
 }
 
+.policy-search-box {
+  position: relative; display: flex; align-items: center; gap: 8px;
+  flex: 1 1 310px; width: clamp(260px, 26vw, 390px); min-width: 250px;
+  max-width: 410px; height: 54px; padding: 5px 6px 5px 40px;
+  border: 1px solid #b9e0ff; border-radius: 15px; background: #fff;
+  box-shadow: 0 5px 15px #002b5530;
+}
+.policy-search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: #1769aa; pointer-events: none; }
+.policy-search-box input { min-width: 0; width: 100%; height: 40px; padding: 0 4px; border: 0; outline: 0; background: transparent; color: #163b61; font: 600 13px/1.2 var(--font-sans); }
+.policy-search-box input::placeholder { color: #8293a6; font-weight: 500; }
+.policy-search-box input:focus-visible { outline: 0; box-shadow: none; }
+.policy-search-box:focus-within { border-color: #fff; box-shadow: 0 0 0 3px #ffffff30, 0 5px 15px #002b5530; }
+.policy-search-box button { flex: none; height: 40px; padding: 0 13px; border: 0; border-radius: 10px; background: #0b548c; color: #fff; font: 700 12px/1 var(--font-sans); cursor: pointer; transition: background .15s, transform .15s; }
+.policy-search-box button:hover:not(:disabled) { background: #073f70; transform: translateY(-1px); }
+.policy-search-box button:disabled { opacity: .45; cursor: not-allowed; }
+.policy-search-box input:disabled { opacity: .55; cursor: not-allowed; }
+.global-search-strip { width:100%; min-height:76px; padding:10px 24px; display:flex; align-items:center; background:#f2f7fc; border-bottom:1px solid #dce8f3; }
+.global-search-inner { width:100%; max-width:1600px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.global-search-label { display:flex; flex-direction:column; gap:3px; min-width:190px; }
+.global-search-label strong { color:#123c63; font-size:14px; font-weight:800; }
+.global-search-label span { color:#6b8095; font-size:11px; }
+.global-search-strip .policy-search-box { flex:1 1 0; width:auto; max-width:none; min-width:280px; height:48px; box-shadow:0 2px 8px #153d5d10; }
+.global-search-strip .policy-search-box input,.global-search-strip .policy-search-box button { height:36px; }
+.global-search-strip .policy-search-box input[type="search"],
+.global-search-strip .policy-search-box input[type="search"]:focus,
+.global-search-strip .policy-search-box input[type="search"]:focus-visible { border:0 !important; border-radius:0; outline:0 !important; box-shadow:none !important; background:transparent; padding:0 4px; appearance:none; -webkit-appearance:none; }
+.global-search-strip .policy-search-box:focus-within { border-color:#b9e0ff; box-shadow:0 2px 8px #153d5d10; }
+@media(max-width:680px) {
+  .global-search-strip { min-height:92px; padding:10px 14px; }
+  .global-search-inner { align-items:stretch; flex-direction:column; gap:9px; }
+  .global-search-label { min-width:0; }
+  .global-search-strip .policy-search-box { width:100%; max-width:none; min-width:0; flex:1 1 auto; }
+}
 .head-controls {
   margin-left: auto;
   display: flex;
@@ -988,6 +1021,8 @@ th {
   padding: 11px 12px;
   border-bottom: 1px solid var(--line);
 }
+th.premium-col-th { white-space: normal; min-width: 126px; line-height: 1.2; }
+.premium-col-th .premium-col-head { display: inline-block; white-space: normal; }
 td { padding: 10px 12px; border-bottom: 1px solid var(--line); color: var(--text-2); vertical-align: middle; }
 tbody tr { transition: background .15s; }
 tbody tr:nth-child(-n+25) { animation: rowIn .28s cubic-bezier(.22, 1, .36, 1) backwards; animation-delay: calc(var(--r, 0) * 18ms); }
@@ -1419,6 +1454,20 @@ tbody tr:last-child td { border-bottom: 0; }
   </div>
 </header>
 
+<div class="global-search-strip">
+  <div class="global-search-inner">
+    <div class="global-search-label">
+      <strong>Find a Policy</strong>
+      <span>Search across all loaded renewal records</span>
+    </div>
+    <div class="policy-search-box" role="search">
+      <svg class="policy-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="policySearch" type="search" aria-label="Search all renewal policies" placeholder="Policy no., customer, vehicle, mobile…" autocomplete="off" disabled>
+      <button id="policySearchBtn" type="button" disabled>Search</button>
+    </div>
+  </div>
+</div>
+
 <div class="container">
   <section class="card upload-hero" id="uploadCard">
     <div class="card-head" style="margin-bottom:0">
@@ -1509,7 +1558,7 @@ tbody tr:last-child td { border-bottom: 0; }
             </div>
             <div>
               <b id="sPrem">—</b>
-              <span>Premium (excl. GST)</span>
+              <span>Expected Premium (Excl. GST)</span>
             </div>
           </div>
         </div>
@@ -1559,6 +1608,8 @@ tbody tr:last-child td { border-bottom: 0; }
     <div id="calBody"></div>
   </section>
 
+
+
   <section id="analyticsWrap" class="card reveal hidden">
     <div class="card-head">
       <div>
@@ -1588,6 +1639,8 @@ tbody tr:last-child td { border-bottom: 0; }
     </div>
     <p id="catNote" class="note"></p>
   </section>
+
+
 
   <footer style="margin-top:8px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:12px;color:var(--muted)">
     Designed and developed by <strong style="color:var(--text-2);font-weight:600">Amal Vinoy</strong>
@@ -1777,6 +1830,10 @@ tbody tr:last-child td { border-bottom: 0; }
   const $ = id => document.getElementById(id);
   const COLS = ["Product","Policy No.","Pol.ExpiryDate","IntermediaryCode","Intermediary Name","Customer Name","Mobile","Email","Veh. No.","Premium"];
   const SHOW = ["Product","Policy No.","Pol.ExpiryDate","Intermediary Name","Customer Name","Mobile","Veh. No.","Premium"];
+  const DISPLAY_COLS = SHOW.map(c => c === "Premium" ? "Expected Premium (Excl. GST)" : c);
+  const renderDisplayHeader = c => c === "Expected Premium (Excl. GST)"
+    ? `<th class="premium-col-th"><span class="premium-col-head">Expected Premium<br>(Excl. GST)</span></th>`
+    : `<th>${esc(c)}</th>`;
   const ALIAS = {
     "Product":["Product"],
     "Policy No.":["Policy No.","Policy No","Policy Number"],
@@ -2143,7 +2200,7 @@ tbody tr:last-child td { border-bottom: 0; }
       {
         dark: false,
         stripe: [16, 185, 129],
-        label: "AVERAGE / MAX TICKET",
+        label: "AVERAGE / MAX TICKET (EXCL. GST)",
         value: d.prem ? "Rs. " + inr(d.prem / rows.length) : "—",
         sub: maxPrem ? `Highest policy: Rs. ${inr(maxPrem)}` : "Premium data unavailable"
       },
@@ -2316,7 +2373,7 @@ tbody tr:last-child td { border-bottom: 0; }
       drawRunningHeader("Portfolio & Product Breakdown", `·  ${sub}`, `${inr(rows.length)} POLICIES  ·  ${dateStr.toUpperCase()}`);
 
       const summaryTable = (head, list, startY) => doc.autoTable({
-        head: [[head, "Policies", "Premium Excl. GST", "Share"]],
+        head: [[head, "Policies", "Expected Premium (Excl. GST)", "Share"]],
         body: list.map(g => [
           g.k,
           inr(g.n),
@@ -2389,7 +2446,7 @@ tbody tr:last-child td { border-bottom: 0; }
     const rightSummary = `${inr(rows.length)} Policies  ·  ${d.prem ? "Rs. " + inr(d.prem) + "  ·  " : ""}${dateStr.toUpperCase()}`;
 
     doc.autoTable({
-      head: [pdfCols],
+      head: [pdfCols.map(c => c === "Premium" ? "Expected Premium (Excl. GST)" : c)],
       body: pdfRows,
       foot: [footRow],
       showFoot: "lastPage",
@@ -2513,7 +2570,7 @@ tbody tr:last-child td { border-bottom: 0; }
     window.__fuPreviewRows = shown;
     box.className = "";
     box.innerHTML = rows.length
-      ? `<div class="tablewrap"><table><thead><tr>${SHOW.map(c => `<th>${esc(c)}</th>`).join("")}<th style="text-align:right">Follow-Up &amp; WhatsApp</th></tr></thead><tbody>` +
+      ? `<div class="tablewrap"><table><thead><tr>${DISPLAY_COLS.map(renderDisplayHeader).join("")}<th style="text-align:right">Follow-Up &amp; WhatsApp</th></tr></thead><tbody>` +
         shown.map((r, ri) => `<tr style="--r:${ri}">${view(r).map(v => `<td>${esc(v)}</td>`).join("")}<td style="text-align:right">${renderFollowUpCell(r, "preview", ri)}</td></tr>`).join("") +
         `</tbody></table></div>`
       : `<div class="empty">${empty("No rows match your filter.")}</div>`;
@@ -2589,8 +2646,8 @@ tbody tr:last-child td { border-bottom: 0; }
     const d = stats(all), f = d.f;
     $("kpis").innerHTML = [
       [ICON.doc, inr(all.length), "Total Renewals"],
-      [ICON.cup, d.prem ? "₹" + short(d.prem) : "—", "Expected Premium (excl. GST)"],
-      [ICON.doc, d.prem ? "₹" + inr(d.prem / all.length) : "—", "Average Premium (excl. GST)"],
+      [ICON.cup, d.prem ? "₹" + short(d.prem) : "—", "Expected Expected Premium (Excl. GST)"],
+      [ICON.doc, d.prem ? "₹" + inr(d.prem / all.length) : "—", "Average Expected Premium (Excl. GST)"],
       [ICON.lay, d.prods.length, "Active Products"],
       [ICON.bld, S.agents.length, "Intermediaries"]
     ].map(([ic, v, l], i) => `<div class="kpi" style="--i:${i}"><div class="kpi-top"><span class="kpi-label">${l}</span><span class="kpi-ic">${ic}</span></div><div class="kpi-val" title="${v}">${v}</div></div>`).join("");
@@ -2644,7 +2701,7 @@ tbody tr:last-child td { border-bottom: 0; }
     const res = $("catResults");
     res.className = rows.length ? "" : "empty";
     res.innerHTML = rows.length
-      ? `<div class="tablewrap"><table><thead><tr>${SHOW.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.slice(0, 200).map((r, ri) => `<tr style="--r:${ri}">${view(r).map(v => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
+      ? `<div class="tablewrap"><table><thead><tr>${DISPLAY_COLS.map(renderDisplayHeader).join("")}</tr></thead><tbody>${rows.slice(0, 200).map((r, ri) => `<tr style="--r:${ri}">${view(r).map(v => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
       : `<div class="empty-art">${EMPTY_ART}</div><div>Pick one or more categories above to list their records.</div>`;
     $("catNote").textContent = cats.size
       ? `${rows.length.toLocaleString()} records in ${cats.size} selected categor${cats.size > 1 ? "ies" : "y"}${rows.length > 200 ? " (preview shows the first 200; downloads include all)" : ""}.`
@@ -2987,6 +3044,8 @@ tbody tr:last-child td { border-bottom: 0; }
     $("fileMeta").textContent = meta.info;
     $("step1").classList.add("done");
     $("search").disabled = false;
+    $("policySearch").disabled = false;
+    $("policySearchBtn").disabled = false;
     $("agentSelect").disabled = false;
     $("search").value = "";
     renderOptions();
@@ -3108,7 +3167,7 @@ tbody tr:last-child td { border-bottom: 0; }
     $("drillTitle").textContent = title;
     $("drillNote").textContent = `${sorted.length.toLocaleString()} records, highest premium first.` + (sorted.length > 300 ? " Showing the first 300." : "");
     $("drillBody").innerHTML = sorted.length
-      ? `<div class="tablewrap"><table><thead><tr>${SHOW.map(c => `<th>${esc(c)}</th>`).join("")}<th style="text-align:right">Follow-Up &amp; WhatsApp</th></tr></thead><tbody>${shown.map((r, ri) => `<tr style="--r:${ri}">${view(r).map(v => `<td>${esc(v)}</td>`).join("")}<td style="text-align:right">${renderFollowUpCell(r, "drill", ri)}</td></tr>`).join("")}</tbody></table></div>`
+      ? `<div class="tablewrap"><table><thead><tr>${DISPLAY_COLS.map(renderDisplayHeader).join("")}<th style="text-align:right">Follow-Up &amp; WhatsApp</th></tr></thead><tbody>${shown.map((r, ri) => `<tr style="--r:${ri}">${view(r).map(v => `<td>${esc(v)}</td>`).join("")}<td style="text-align:right">${renderFollowUpCell(r, "drill", ri)}</td></tr>`).join("")}</tbody></table></div>`
       : `<div class="empty">No records found.</div>`;
     $("drillWrap").classList.remove("hidden");
     NITI.drillTitle = title; NITI.drillRows = sorted; NITI.tab = "coach"; NITI.focus = "product"; NITI.prodIdx = 0; NITI.open = true; renderNiti();
@@ -3123,6 +3182,7 @@ tbody tr:last-child td { border-bottom: 0; }
   function resetAll() {
     $("drillWrap").classList.add("hidden");
     S.agents = []; S.current = null; S.all = []; S.monthKey = ""; cats.clear();
+    $("policySearch").value = ""; $("policySearch").disabled = true; $("policySearchBtn").disabled = true;
     document.body.dataset.state = "empty";
     $("summaryWrap").classList.add("hidden");
     $("calendarWrap").classList.add("hidden");
@@ -3305,7 +3365,36 @@ tbody tr:last-child td { border-bottom: 0; }
     }
   });
 
+
+  function runGlobalPolicySearch() {
+    const input = $("policySearch");
+    const query = norm(input.value);
+    if (!S.all.length) {
+      toast("Upload or select a saved renewal month before searching.", true);
+      return;
+    }
+    if (query.length < 2) {
+      toast("Enter at least 2 characters to search.", true);
+      input.focus();
+      return;
+    }
+    const terms = query.split(" ").filter(Boolean);
+    const matches = S.all.filter(row => {
+      const haystack = norm(row.join(" "));
+      return terms.every(term => haystack.includes(term));
+    });
+    if (!matches.length) {
+      toast(`No policies found for “${input.value.trim()}”.`, true);
+      return;
+    }
+    openDrillCustom(`Policy Search: ${input.value.trim()}`, matches);
+  }
+
   $("filter").oninput = renderPreview;
+  $("policySearchBtn").onclick = runGlobalPolicySearch;
+  $("policySearch").addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); runGlobalPolicySearch(); }
+  });
   $("pdfBtn").onclick = exportPDF;
   $("csvBtn").onclick = exportCSV;
   $("resetBtn").onclick = () => {
@@ -3792,7 +3881,7 @@ tbody tr:last-child td { border-bottom: 0; }
       if (!$("drillWrap").classList.contains("hidden") && NITI.drillRows) {
         const shown = NITI.drillRows.slice(0, 300);
         window.__fuDrillRows = shown;
-        $("drillBody").innerHTML = `<div class="tablewrap"><table><thead><tr>${SHOW.map(c => `<th>${esc(c)}</th>`).join("")}<th style="text-align:right">Follow-Up &amp; WhatsApp</th></tr></thead><tbody>${shown.map((row, ri) => `<tr style="--r:${ri}">${view(row).map(v => `<td>${esc(v)}</td>`).join("")}<td style="text-align:right">${renderFollowUpCell(row, "drill", ri)}</td></tr>`).join("")}</tbody></table></div>`;
+        $("drillBody").innerHTML = `<div class="tablewrap"><table><thead><tr>${DISPLAY_COLS.map(renderDisplayHeader).join("")}<th style="text-align:right">Follow-Up &amp; WhatsApp</th></tr></thead><tbody>${shown.map((row, ri) => `<tr style="--r:${ri}">${view(row).map(v => `<td>${esc(v)}</td>`).join("")}<td style="text-align:right">${renderFollowUpCell(row, "drill", ri)}</td></tr>`).join("")}</tbody></table></div>`;
       }
     }
   }
@@ -3837,7 +3926,7 @@ tbody tr:last-child td { border-bottom: 0; }
       if (!$("drillWrap").classList.contains("hidden") && NITI.drillRows) {
         const shown = NITI.drillRows.slice(0, 300);
         window.__fuDrillRows = shown;
-        $("drillBody").innerHTML = `<div class="tablewrap"><table><thead><tr>${SHOW.map(c => `<th>${esc(c)}</th>`).join("")}<th style="text-align:right">Follow-Up &amp; WhatsApp</th></tr></thead><tbody>${shown.map((row, ri) => `<tr style="--r:${ri}">${view(row).map(v => `<td>${esc(v)}</td>`).join("")}<td style="text-align:right">${renderFollowUpCell(row, "drill", ri)}</td></tr>`).join("")}</tbody></table></div>`;
+        $("drillBody").innerHTML = `<div class="tablewrap"><table><thead><tr>${DISPLAY_COLS.map(renderDisplayHeader).join("")}<th style="text-align:right">Follow-Up &amp; WhatsApp</th></tr></thead><tbody>${shown.map((row, ri) => `<tr style="--r:${ri}">${view(row).map(v => `<td>${esc(v)}</td>`).join("")}<td style="text-align:right">${renderFollowUpCell(row, "drill", ri)}</td></tr>`).join("")}</tbody></table></div>`;
       }
       return;
     }
